@@ -60,7 +60,7 @@ export const LIFECYCLE: Stage[] = [
       body: "Both feet unloaded. No recovery detected.",
       chips: ["Torso ✓", "Left ✓", "Right ✓"],
     },
-    gradient: "from-violet-300 via-fuchsia-200 to-sky-200",
+    gradient: "from-[#6e92d8] via-[#b5b4f0] to-[#e2add9]",
   },
   {
     title: "Verify",
@@ -489,7 +489,7 @@ export const STORIES: Story[] = [
     scenario: "Night-time silent fall",
     project: "SentrivaX",
     icon: "Activity",
-    gradient: "from-violet-300 via-fuchsia-200 to-pink-200",
+    gradient: "from-[#6e92d8] via-[#b5b4f0] to-[#e2add9]",
   },
   {
     stat: "5 roles",
@@ -560,7 +560,7 @@ export const SUITES: { icon: IconName; title: string; body: string; href: string
 /* ---------- get-started marquee ---------- */
 
 export const MARQUEE: { top: string; bottom: string; icon: IconName; gradient: string }[] = [
-  { top: "Fall", bottom: "Confirmed", icon: "Activity", gradient: "from-violet-300 via-fuchsia-200 to-amber-100" },
+  { top: "Fall", bottom: "Confirmed", icon: "Activity", gradient: "from-[#6e92d8] via-[#b5b4f0] to-[#e2add9]" },
   { top: "Shift", bottom: "Matched", icon: "CalendarClock", gradient: "from-sky-300 via-blue-200 to-teal-100" },
   { top: "Cue", bottom: "STOP issued", icon: "Vibrate", gradient: "from-teal-300 via-emerald-200 to-lime-100" },
   { top: "Summary", bottom: "Sent", icon: "Stethoscope", gradient: "from-amber-200 via-orange-200 to-rose-200" },

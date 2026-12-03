@@ -22,11 +22,11 @@ export const PALETTES: Record<
     soft: "#edf5ff",
     ink: "#1e5ea7",
   },
-  // deep blue → peach → lilac (like the notetaker panels)
+  // periwinkle → lavender → pink (Sentrivax reference panel)
   sentrivax: {
     panel:
-      "radial-gradient(90% 55% at 85% 80%,#c9b2ff 0%,transparent 60%),linear-gradient(180deg,#1e4f8f 0%,#6b8fe0 24%,#ffc8b0 52%,#e0b8f2 76%,#b89ffa 100%)",
-    tile: "linear-gradient(180deg,#9db8f5 0%,#c7c2fb 40%,#b89ffa 70%,#25529a 100%)",
+      "radial-gradient(90% 55% at 15% 0%,#9eb4ee 0%,transparent 58%),linear-gradient(180deg,#507CCC 0%,#8AA3E6 26%,#B5B4F0 52%,#D6B4E8 76%,#E2ADD9 100%)",
+    tile: "linear-gradient(180deg,#7f97e4 0%,#b5b4f0 42%,#d6b4e8 74%,#e2add9 100%)",
     bars: "vertical",
     barColor: "rgba(255,255,255,.55)",
     accent: "#B89FFA",

@@ -21,13 +21,13 @@ export const ACCENTS: Record<
     panel: "linear-gradient(180deg,#4f97ee 0%,#8fc3ff 26%,#d6ebff 50%,#7db2ee 74%,#1e5ea7 100%)",
     glow: "#c1defe",
   },
-  // Purple: haze · lavender · iris · lilac · plum
+  // Purple: periwinkle → lavender → pink, matching the Sentrivax reference panel
   violet: {
     tile: "bg-iris",
     chip: "bg-lilac text-plum",
     bar: "bg-lilac",
     hex: "#b89ffa",
-    panel: "linear-gradient(180deg,#3d6fc4 0%,#7f9cf0 28%,#c4b5f7 58%,#efb3df 100%)",
+    panel: "linear-gradient(180deg,#507CCC 0%,#8AA3E6 26%,#B5B4F0 52%,#D6B4E8 76%,#E2ADD9 100%)",
     glow: "#eae3fa",
   },
   // Teal: seafoam · jade
@@ -124,6 +124,27 @@ export function Reveal({
 }
 
 /* ---------- soft mesh gradient (hero / stories) ---------- */
+
+/** Sentrivax wash: periwinkle at the top, lavender through the middle, pink at the bottom. */
+export function SentrivaxBackdrop({ className = "" }: { className?: string }) {
+  return (
+    <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,#507CCC_0%,#8AA3E6_26%,#B5B4F0_52%,#D6B4E8_76%,#E2ADD9_100%)]" />
+      <div
+        className="absolute -left-[12%] -top-[22%] h-[58%] w-[52%] rounded-full bg-[#8eaaea] opacity-70 blur-[100px]"
+        style={{ animation: "drift-a 18s ease-in-out infinite" }}
+      />
+      <div
+        className="absolute -right-[8%] top-[18%] h-[52%] w-[40%] rounded-full bg-[#c9b6f6] opacity-75 blur-[110px]"
+        style={{ animation: "drift-b 22s ease-in-out infinite" }}
+      />
+      <div
+        className="absolute -bottom-[22%] left-[8%] h-[48%] w-[62%] rounded-full bg-[#e7b4de] opacity-80 blur-[110px]"
+        style={{ animation: "drift-c 20s ease-in-out infinite" }}
+      />
+    </div>
+  );
+}
 
 export function GradientBackdrop({ className = "" }: { className?: string }) {
   return (
