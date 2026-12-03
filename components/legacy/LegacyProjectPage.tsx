@@ -8,12 +8,15 @@ import GetStarted from "@/components/home/GetStarted";
 import FAQ from "@/components/sections/FAQ";
 import Steps from "@/components/project/Steps";
 import { SerifH2 } from "@/components/product/shared";
-import { GradientBackdrop, Reveal } from "@/components/ui";
+import { GradientBackdrop, Reveal, SentrivaxBackdrop } from "@/components/ui";
 import { getProduct } from "@/lib/content";
 import { PROJECTS, getProject, type Feature, type Project } from "@/lib/projects";
 import { SHOWCASES } from "@/lib/home";
 
 /* Priorities read as build order, not as badges on every card. */
+const SENTRIVAX_PANEL =
+  "linear-gradient(180deg,#507CCC 0%,#8AA3E6 26%,#B5B4F0 52%,#D6B4E8 76%,#E2ADD9 100%)";
+
 const PRIORITY_GROUP: Record<Feature["priority"], string> = {
   MUST: "Phase 1",
   High: "First",
@@ -54,7 +57,7 @@ export default function LegacyProjectPage({ slug }: { slug: string }) {
         {/* hero */}
         <section className="px-3 pt-1 sm:px-6">
           <div className="relative overflow-hidden rounded-panel px-6 pb-12 pt-20 sm:pt-24">
-            <GradientBackdrop />
+            {project.slug === "sentrivax" ? <SentrivaxBackdrop /> : <GradientBackdrop />}
             <div className="relative mx-auto max-w-4xl text-center text-white" style={{ animation: "fade-up 0.9s cubic-bezier(0.2,0.7,0.2,1) both" }}>
               <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold ring-1 ring-inset ring-white/30 backdrop-blur">
                 <ProjectIcon slug={project.slug} className="h-4 w-4" />
@@ -99,7 +102,18 @@ export default function LegacyProjectPage({ slug }: { slug: string }) {
 
         {showcase && <Showcase s={{ ...showcase, variant: "scroll", reverse: false }} />}
 
-        <Steps steps={project.steps} title={`${project.short}, step by step`} />
+        <Steps
+          steps={project.steps}
+          title={`${project.short}, step by step`}
+          {...(project.slug === "sentrivax"
+            ? {
+                panel: SENTRIVAX_PANEL,
+                accent: "#d4c2ff",
+                accentSoft: "#eae3fa",
+                activeFill: "#4d3589",
+              }
+            : {})}
+        />
 
         {/* capabilities: grouped by priority, as a plain list rather than a card grid */}
         <section id="capabilities" className="scroll-mt-20 px-6 py-24 desk:py-32">
@@ -130,19 +144,28 @@ export default function LegacyProjectPage({ slug }: { slug: string }) {
 
         {/* why it holds up */}
         <section className="mx-2.5 desk:mx-5">
-          <div className="rounded-[32px] bg-midnight px-6 py-20 text-magnolia desk:rounded-[48px] desk:px-12 desk:py-28">
+          <div
+            className={`rounded-[32px] px-6 py-20 desk:rounded-[48px] desk:px-12 desk:py-28 ${
+              project.slug === "sentrivax" ? "text-ink" : "bg-midnight text-magnolia"
+            }`}
+            style={project.slug === "sentrivax" ? { background: SENTRIVAX_PANEL } : undefined}
+          >
             <div className="mx-auto grid max-w-[1040px] gap-12 desk:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] desk:gap-16">
               <Reveal>
-                <SerifH2 className="text-magnolia!">{project.moatHeading}</SerifH2>
+                <SerifH2 className={project.slug === "sentrivax" ? undefined : "text-magnolia!"}>{project.moatHeading}</SerifH2>
               </Reveal>
               <ol>
                 {project.moat.map((m, i) => (
-                  <li key={m.title} className="border-t border-white/15">
+                  <li key={m.title} className={`border-t ${project.slug === "sentrivax" ? "border-ink/15" : "border-white/15"}`}>
                     <Reveal delay={i * 60} className="grid grid-cols-[40px_1fr] gap-x-4 py-7">
-                      <span className="pt-1 text-sm tabular-nums text-white/45">{String(i + 1).padStart(2, "0")}</span>
+                      <span className={`pt-1 text-sm tabular-nums ${project.slug === "sentrivax" ? "text-ink/45" : "text-white/45"}`}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                       <div>
                         <h3 className="text-xl font-medium">{m.title}</h3>
-                        <p className="mt-2 text-[15px] leading-relaxed text-white/70">{m.body}</p>
+                        <p className={`mt-2 text-[15px] leading-relaxed ${project.slug === "sentrivax" ? "text-ink/70" : "text-white/70"}`}>
+                          {m.body}
+                        </p>
                       </div>
                     </Reveal>
                   </li>
